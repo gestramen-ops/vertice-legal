@@ -8,6 +8,12 @@
     <priority> 1.0</priority>
   </url>
   <url>
+    <loc>https://gestramen-ops.github.io/vertice-legal/index.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq> daily</changefreq>
+    <priority> 1.0</priority>
+  </url>
+  <url>
     <loc>https://gestramen-ops.github.io/vertice-legal/about.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq> monthly</changefreq>
@@ -25,6 +31,40 @@
     <changefreq> monthly</changefreq>
     <priority> 0.7</priority>
   </url>
+  <url>
+    <loc>https://gestramen-ops.github.io/vertice-legal/privacy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq> yearly</changefreq>
+    <priority> 0.7</priority>
+  </url>
+  
+  <!-- Landing pages nuevas por área de práctica -->
+  <url>
+    <loc>https://gestramen-ops.github.io/vertice-legal/derecho-sucesoral.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq> monthly</changefreq>
+    <priority> 0.8</priority>
+  </url>
+  <url>
+    <loc>https://gestramen-ops.github.io/vertice-legal/saneamiento-documental.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq> monthly</changefreq>
+    <priority> 0.8</priority>
+  </url>
+  <url>
+    <loc>https://gestramen-ops.github.io/vertice-legal/gestion-patrimonial.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq> monthly</changefreq>
+    <priority> 0.8</priority>
+  </ul>
+  <!-- Landing page sistema inmobiliario -->
+  <url>
+    <loc>https://gestramen-ops.github.io/vertice-legal/inmobiliaria.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq> monthly</changefreq>
+    <priority> 0.8</priority>
+  </url>
+  
   <!-- Servicios legales -->
   <url>
     <loc>https://gestramen-ops.github.io/vertice-legal/services.html#derecho-sucesoral</loc>
