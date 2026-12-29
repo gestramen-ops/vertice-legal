@@ -1,0 +1,22 @@
+{
+  "name": "vertice-legal-optimization",
+  "version": "1.0.0",
+  "description": "Optimización free/open source para sitio web Vértice Legal & Inmuebles - GitHub Pages",
+  "scripts": {
+    "predeploy": "npm run optimize",
+    "optimize": "npm run images && npm run minify && npm run seo",
+    "images": "imagemin assets/images/* -o dist/images",
+    "minify:css": "cssnano assets/css/style.css dist/style.min.css",
+    "minify:js": "terser assets/js/script.js -o dist/script.min.js", 
+    "minify:html": "html-minifier --collapse-whitespace --remove-comments dist/*.html",
+    "seo": "echo 'SEO tags already in HTML files - verify manually'",
+    "test:performance": "lhci autorun",
+    "test:mobile": "echo 'Test mobile viewport manually with Chrome DevTools'"
+  },
+  "devDependencies": {
+    "cssnano": "^6.0.0",
+    "terser": "^5.19.0",
+    "imagemin-cli": "^8.0.0",
+    "html-minifier": "^4.0.0"
+  }
+}

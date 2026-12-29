@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vértice Herencia - Avatar Videos Verticales</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Vertical video container - 9:16 aspect ratio optimized */
+      :root {
+        --bg-dark: #0a0a0f;
+        --bg-card: #1a1a24;
+        --primary: #e94560;
+        --gold: #ffd93d;
+        --text: #f0f0f5;
+        --muted: #718096;
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg-dark);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--text);
+      }
+      
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      
+      /* Clip class per HyperFrames rule #2 - full frame box */
+      .clip {
+        position: absolute;
+      }
+      
+      /* Full-frame background */
+      .banner {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+      }
+      
+      /* Scene text - above avatar in DOM order, within safe zones */
+      .scene-text {
+        position: absolute;
+        top: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 90%;
+        pointer-events: none;
+        z-index: 10;
+      }
+      
+      .welcome-text {
+        font-size: 36px;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+      }
+      
+      .subtitle-text {
+        font-size: 28px;  /* Minimum 28px requirement */
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      
+      /* CTA buttons - within safe horizontal area at bottom */
+      .cta-wrapper {
+        position: absolute;
+        bottom: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 90%;
+        pointer-events: auto;
+        z-index: 10;
+      }
+      
+      .cta-button {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 600;
+        border-radius: 25px;
+        margin: 0.3rem;
+        transition: none !important;  /* Deterministic - no CSS transitions */
+      }
+      
+      .cta-button:hover {
+        background: #c63b51;
+      }
+      
+      .wa-button {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        background: #25d366;
+        color: white;
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 600;
+        border-radius: 25px;
+        margin-left: 0.5rem;
+      }
+      
+      .wa-button:hover {
+        background: #128c51;
+      }
+      
+      /* Caption bar - increased font size to 28px */
+      .caption-bar {
+        position: absolute;
+        bottom: 3%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.7);
+        border-radius: 12px;
+        padding: 0.5rem 1rem;
+        font-size: 28px;  /* Increased from 24px */
+        color: var(--gold);
+        line-height: 1.5;
+        max-width: 90%;
+        text-align: center;
+        z-index: 10;
+      }
+      
+      /* Avatar frame - central position, no explicit z-index - DOM order handles stacking */
+      .avatar-frame {
+        width: 70%;
+        max-width: 600px;
+        aspect-ratio: 9/16;
+        background: #000;
+        border-radius: 24px;
+        overflow: hidden;
+        margin: 0 auto;
+        margin-top: 25%;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        position: relative;
+        /* No z-index - text comes after in DOM */
+      }
+      
+      .head-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      
+      /* Decorative glows - behind everything */
+      .glow {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        filter: blur(40px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      
+      .glow-primary {
+        top: -20px;
+        left: -20px;
+        background: var(--primary);
+      }
+      
+      .glow-gold {
+        bottom: -20px;
+        right: -20px;
+        background: var(--gold);
+      }
+    </style>
+  </head>
+  
+  <body>
+    <!-- Francheska scene: 0-15s -->
+    <div 
+      data-composition-src="compositions/francheska.html" 
+      data-start="0"
+      data-duration="15"
+      data-composition-id="francheska"
+      data-width="1080"
+      data-height="1920"
+      id="francheska-scene"
+    >
+      <!-- Background banner -->
+      <div class="banner"></div>
+      
+      <!-- Decorative glows - behind everything (z-index: 0) -->
+      <div class=" glow glow-primary"></div>
+      <div class=" glow glow-gold"></div>
+      
+      <!-- Avatar frame - central -->
+      <div class="avatar-frame">
+        <img 
+          src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=800&h=1200&fit=crop" 
+          alt="Francheska"
+          class="head-image"
+        />
+      </div>
+      
+      <!-- Text layer - above avatar in DOM order -->
+      <div class="scene-text">
+        <p class="welcome-text">
+          Hola, soy Francheska. Hoy te ayudaré a diagnosticar tu situación inmobiliaria en Venezuela 
+          sin necesidad de viajar.
+        </p>
+        <p class="subtitle-text">
+          Conozco las mejores estrategias para proteger tu patrimonio.
+        </p>
+      </div>
+      
+      <!-- CTA buttons - within safe zone -->
+      <div class="cta-wrapper">
+        <a href="https://wa.me/584241234567?text=Hola%20Francheska%20necesito%20diagnóstico%20gratuito" 
+           class="cta-button">Solicitar Diagnóstico</a>
+        <a href="https://wa.me/584241234567?text=Hola%20Francheska%20necesito%20diagnóstico%20gratuito" 
+           class="wa-button">WhatsApp</a>
+      </div>
+      
+      <!-- Caption bar -->
+      <div class="caption-bar">
+        <span>Diagnóstico Gratuito</span>
+      </div>
+    </div>
+    
+    <!-- Marlon scene: 15-30s -->
+    <div 
+      data-composition-src="compositions/marlon.html" 
+      data-start="15"
+      data-duration="15"
+      data-composition-id="marlon"
+      data-width="1080"
+      data-height="1920"
+      id="marlon-scene"
+    >
+      <!-- Background banner -->
+      <div class="banner"></div>
+      
+      <!-- Decorative glows - behind everything (z-index: 0) -->
+      <div class=" glow glow-primary"></div>
+      <div class=" glow glow-gold"></div>
+      
+      <!-- Avatar frame - central -->
+      <div class="avatar-frame">
+        <img 
+          src="https://images.unsplash.com/photo-1520417561212-ee47831415e3?w=800&h=1200&fit=crop" 
+          alt="Marlon"
+          class="head-image"
+        />
+      </div>
+      
+      <!-- Text layer -->
+      <div class="scene-text">
+        <p class="welcome-text">
+          Hola, soy Marlon. Hoy te hablaré de asesoría legal sucesoral en Venezuela.
+        </p>
+        <p class="subtitle-text">
+          Protejo tu patrimonio y derechos hereditarios.
+        </p>
+      </div>
+      
+      <!-- CTA buttons -->
+      <div class="cta-wrapper">
+        <a href="https://wa.me/584241234567?text=Hola%20Marlon%20necesito%20asesoría%20legal" 
+           class="cta-button">Solicitar Asesoría</a>
+        <a href="https://wa.me/584241234567?text=Hola%20Marlon%20necesito%20asesoría%20legal" 
+           class="wa-button">WhatsApp</a>
+      </div>
+      
+      <!-- Caption bar -->
+      <div class="caption-bar">
+        <span>Asesoría Legal</span>
+      </div>
+    </div>
+    
+    <!-- Audio element for voiceover/music bed -->
+    <audio id="voiceover-audio" data-start="0" data-track-index="0">
+      <source src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=800&h=1200&fit=crop" type="audio/mpeg">
+    </audio>
+    
+    <script>
+      // Initialize timeline per HyperFrames rule #3
+      // Match data-composition-id on root elements
+      window.__timelines = window.__timelines || {};
+      window.__timelines["francheska"] = gsap.timeline({ paused: true });
+      window.__timelines["francheska"].seek(0);
+      window.__timelines["marlon"] = gsap.timeline({ paused: true });
+      window.__timelines["marlon"].seek(0);
+    </script>
+  </body>
+</html>

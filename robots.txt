@@ -1,0 +1,8 @@
+# robots.txt - Para GitHub Pages
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+
+# Sitemap
+Sitemap: https://gestramen-ops.github.io/vertice-legal/sitemap.xml

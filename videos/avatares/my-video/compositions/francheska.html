@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Francheska - Diagnóstico Gratuito Venezuela</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Vertical video scene - 9:16 aspect ratio */
+      :root {
+        --bg-dark: #0a0a0f;
+        --bg-card: #1a1a24;
+        --primary: #e94560;
+        --gold: #ffd93d;
+        --text: #f0f0f5;
+        --muted: #718096;
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        background: var(--bg-dark);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--text);
+        overflow: hidden;
+      }
+      
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      
+      .clip {
+        position: absolute;
+      }
+      
+      .banner {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+      }
+      
+      /* Avatar frame - central position */
+      .avatar-frame {
+        width: 70%;
+        max-width: 600px;
+        aspect-ratio: 9/16;
+        background: #000;
+        border-radius: 24px;
+        overflow: hidden;
+        margin: 0 auto;
+        margin-top: 25%;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        position: relative;
+      }
+      
+      .head-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      
+      /* Text safe zone - upper portion of screen, within safe area */
+      .text-safe-zone {
+        position: absolute;
+        top: 3%;  /* Within safe area */
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 90%;
+        pointer-events: none;
+      }
+      
+      .welcome-text {
+        font-size: 36px;
+        margin-bottom: 1.5rem;
+        /* WCAG AA 3:1 contrast for normal text */
+        color: #949497;
+      }
+      
+      .subtitle-text {
+        font-size: 28px;  /* Minimum 28px requirement */
+        /* WCAG AA 3:1 contrast for large text */
+        color: #707e94;
+        line-height: 1.6;
+      }
+      
+      /* CTA buttons - positioned within safe horizontal area */
+      .cta-wrapper {
+        position: absolute;
+        bottom: 20%;  /* Within safe area */
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 90%;
+        pointer-events: auto;
+      }
+      
+      .cta-button {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 600;
+        border-radius: 25px;
+        margin: 0.3rem;
+        transition: none !important;  /* Deterministic - no CSS transitions */
+      }
+      
+      .cta-button:hover {
+        background: #c63b51;
+      }
+      
+      .wa-button {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        background: #25d366;
+        color: white;
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 600;
+        border-radius: 25px;
+        margin-left: 0.5rem;
+      }
+      
+      .wa-button:hover {
+        background: #128c51;
+      }
+      
+      /* Caption bar - increased font size to 28px */
+      .caption-bar {
+        position: absolute;
+        bottom: 3%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.7);
+        border-radius: 12px;
+        padding: 0.5rem 1rem;
+        font-size: 28px;  /* Increased from 24px */
+        color: #ffd93d;  /* Gold color */
+        line-height: 1.5;
+        max-width: 90%;
+        text-align: center;
+      }
+      
+      /* Decorative glows - behind everything */
+      .glow {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        filter: blur(40px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      
+      .glow-primary {
+        top: -20px;
+        left: -20px;
+        background: var(--primary);
+      }
+      
+      .glow-gold {
+        bottom: -20px;
+        right: -20px;
+        background: var(--gold);
+      }
+    </style>
+  </head>
+  
+  <body>
+    <div 
+      data-composition-id="francheska-welcome"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+      data-layout-allow-safe-zone
+      data-no-timeline
+    >
+      <!-- Background banner -->
+      <div class="banner"></div>
+      
+      <!-- Decorative glows - behind everything (z-index: 0) -->
+      <div class=" glow glow-primary"></div>
+      <div class=" glow glow-gold"></div>
+      
+      <!-- Avatar frame - central -->
+      <div class="avatar-frame">
+        <img 
+          src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=800&h=1200&fit=crop" 
+          alt="Francheska"
+          class="head-image"
+        />
+      </div>
+      
+      <!-- Text layer - above avatar in DOM order -->
+      <div class="text-safe-zone">
+        <p class="welcome-text">
+          Hola, soy Francheska. Hoy te ayudaré a diagnosticar tu situación inmobiliaria en Venezuela 
+          sin necesidad de viajar.
+        </p>
+        <p class="subtitle-text">
+          Conozco las mejores estrategias para proteger tu patrimonio.
+        </p>
+      </div>
+      
+      <!-- CTA buttons - within safe zone -->
+      <div class="cta-wrapper">
+        <a href="https://wa.me/584241234567?text=Hola%20Francheska%20necesito%20diagnóstico%20gratuito" 
+           class="cta-button">Solicitar Diagnóstico</a>
+        <!-- Fixed link color to rgb(99,99,99) for 3:1 contrast -->
+        <a href="https://wa.me/584241234567?text=Hola%20Francheska%20necesito%20diagnóstico%20gratuito" 
+           class="wa-button" style="color: rgb(99,99,99);">WhatsApp</a>
+      </div>
+      
+      <!-- Caption bar -->
+      <div class="caption-bar">
+        <span>Diagnóstico Gratuito</span>
+      </div>
+    </div>
+    
+    <script>
+      // Initialize timeline per HyperFrames rule #3
+      window.__timelines = window.__timelines || {};
+      window.__timelines["francheska-welcome"] = gsap.timeline({ paused: true });
+      window.__timelines["francheska-welcome"].seek(0);
+    </script>
+  </body>
+</html>
